@@ -32,8 +32,8 @@ MonoBehaviour:
           rid: 7883964601394003969
         BlackboardGroupReferences: []
         Root:
-          rid: 7883964601394004424
-        m_VersionTimestamp: 639317427650907286
+          rid: 7883964601394004437
+        m_VersionTimestamp: 639317457743544787
     - rid: 7883964601394003969
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -53,15 +53,7 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 0}
-    - rid: 7883964601394004421
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 5
-    - rid: 7883964601394004424
+    - rid: 7883964601394004437
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -72,10 +64,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 7883964601394004425
+          rid: 7883964601394004438
         Repeat: 1
         AllowMultipleRepeatsPerTick: 0
-    - rid: 7883964601394004425
+    - rid: 7883964601394004438
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -84,11 +76,11 @@ MonoBehaviour:
         Graph:
           rid: 7883964601394003968
         m_Parent:
-          rid: 7883964601394004424
+          rid: 7883964601394004437
         m_Children:
-        - rid: 7883964601394004426
+        - rid: 7883964601394004439
         m_RegisteredObservers: []
-    - rid: 7883964601394004426
+    - rid: 7883964601394004439
       type: {class: SelectorComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -97,11 +89,11 @@ MonoBehaviour:
         Graph:
           rid: 7883964601394003968
         m_Parent:
-          rid: 7883964601394004425
+          rid: 7883964601394004438
         m_Children:
-        - rid: 7883964601394004427
+        - rid: 7883964601394004440
         m_RegisteredObservers: []
-    - rid: 7883964601394004427
+    - rid: 7883964601394004440
       type: {class: WanderAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -110,11 +102,19 @@ MonoBehaviour:
         Graph:
           rid: 7883964601394003968
         m_Parent:
-          rid: 7883964601394004426
+          rid: 7883964601394004439
         WanderRadius:
-          rid: 7883964601394004421
+          rid: 7883964601394004441
         Thief:
           rid: 7883964601394004397
+    - rid: 7883964601394004441
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 15
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,7 +134,8 @@ MonoBehaviour:
   - rid: 7883964601394003984
   - rid: 7883964601394004008
   - rid: 7883964601394004403
-  m_VersionTimestamp: 639317427650907286
+  - rid: 7883964601394004434
+  m_VersionTimestamp: 639317457743544787
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: 7695876217772993635}
   m_RuntimeGraph: {fileID: -4181612522108152097}
@@ -195,6 +196,16 @@ MonoBehaviour:
         m_SerializableType: UnityEngine.GameObject, UnityEngine.CoreModule, Version=0.0.0.0,
           Culture=neutral, PublicKeyToken=null
       Tooltip: 
+    NamedChildren: []
+    IsPlaceholder: 0
+  - Name: DetectTreasure
+    Story: Detects if it's near an aobjective
+    RuntimeTypeString: DetectTreasureAction, Assembly-CSharp, Version=0.0.0.0, Culture=neutral,
+      PublicKeyToken=null
+    RuntimeTypeID:
+      m_Value0: 16358227832815216301
+      m_Value1: 15312867754655023714
+    Variables: []
     NamedChildren: []
     IsPlaceholder: 0
   m_Blackboards: []
@@ -385,7 +396,7 @@ MonoBehaviour:
           m_Value0: 0
           m_Value1: 0
         Name: 
-        m_Value: 5
+        m_Value: 15
     - rid: 7883964601394004413
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -404,6 +415,42 @@ MonoBehaviour:
         IsExposed: 1
         m_IsShared: 0
         m_Value: {fileID: 0}
+    - rid: 7883964601394004434
+      type: {class: ActionNodeModel, ns: Unity.Behavior, asm: Unity.Behavior.Authoring}
+      data:
+        Position: {x: 236.30003, y: 175.30002}
+        ID:
+          m_Value0: 17503406151444670456
+          m_Value1: 16777110484674990880
+        Parents: []
+        PortModels:
+        - rid: 7883964601394004435
+        - rid: 7883964601394004436
+        NodeType:
+          m_SerializableType: DetectTreasureAction, Assembly-CSharp, Version=0.0.0.0,
+            Culture=neutral, PublicKeyToken=null
+        NodeTypeID:
+          m_Value0: 16358227832815216301
+          m_Value1: 15312867754655023714
+        m_FieldValues: []
+    - rid: 7883964601394004435
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: InputPort
+        m_PortDataFlowType: 0
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7883964601394004434
+        m_Connections: []
+    - rid: 7883964601394004436
+      type: {class: PortModel, ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
+      data:
+        m_Name: OutputPort
+        m_PortDataFlowType: 1
+        m_IsFloating: 0
+        m_NodeModel:
+          rid: 7883964601394004434
+        m_Connections: []
 --- !u!114 &2140805375667702691
 MonoBehaviour:
   m_ObjectHideFlags: 1
