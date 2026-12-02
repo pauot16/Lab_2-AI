@@ -157,7 +157,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 1
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -228,7 +228,7 @@ Transform:
   m_GameObject: {fileID: 5457602}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -8.36, y: 1.29, z: -0.87}
+  m_LocalPosition: {x: -17.96, y: 1.29, z: 13.51}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -241,7 +241,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5457602}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -263,7 +263,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5457602}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9b935073d05453d478d9a2aaed0b6f6e, type: 3}
   m_Name: 
@@ -1050,13 +1050,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.09016225, y: -0, z: -0, w: 0.9959271}
-  m_LocalPosition: {x: 0, y: 5.3, z: -14.441}
+  m_LocalRotation: {x: 0.03117518, y: -0.92483467, z: 0.36432564, w: 0.10476593}
+  m_LocalPosition: {x: 8.8, y: 39.6, z: 29}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 10.346, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 42.876, y: -166.501, z: 1.46}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2593,10 +2593,10 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
-  m_Acceleration: 8
+  m_Speed: 5
+  m_Acceleration: 12
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 180
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -2625,6 +2625,9 @@ MonoBehaviour:
   - rid: 1307573375627952290
   - rid: 1307573375627952291
   - rid: 1307573375627952292
+  - rid: 1307573378384920637
+  - rid: 1307573378384920872
+  - rid: 1307573378384920873
   m_OriginalGraph: {fileID: -331742285269433394, guid: eddc16705350995478c472e5d9027fbd, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -2679,6 +2682,30 @@ MonoBehaviour:
           m_Value1: 8370497935720325575
         Name: DoorPoint
         m_Value: {fileID: 1901163353}
+    - rid: 1307573378384920637
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1153659787624167688
+          m_Value1: 731074951793267127
+        Name: HasKey
+        m_Value: 0
+    - rid: 1307573378384920872
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3306286809095917827
+          m_Value1: 14974722454608043095
+        Name: DoorOpen
+        m_Value: 0
+    - rid: 1307573378384920873
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 8771822346821875456
+          m_Value1: 17115825180614370594
+        Name: HasTool
+        m_Value: 0
 --- !u!1 &1284996660
 GameObject:
   m_ObjectHideFlags: 0
