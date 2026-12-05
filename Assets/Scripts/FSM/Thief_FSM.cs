@@ -32,6 +32,18 @@ public class Thief : MonoBehaviour
 
     public float policeDistance = 10f;
 
+    [Header("Door Settings")]
+    public Collider doorBlocker;
+    public MeshRenderer doorRenderer;
+    public Transform doorPoint;
+    public bool doorOpen = false;
+    public NavMeshObstacle doorObstacle;
+
+    private bool goingToDoor = false;
+    private bool goingToTreasure = false;
+    private bool goingToResource = false;
+    private Transform targetResource;
+
     [Header("Retry Settings")]
     public float retryWaitTime = 2f;
 
@@ -52,20 +64,34 @@ public class Thief : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log("Trigger detectado: " + other.name);
+
+
         if (other.transform == key)
         {
             hasKey = true;
             key.gameObject.SetActive(false);
+
+            goingToResource = false;
+            targetResource = null;
         }
         if (other.transform == tool)
         {
             hasTool = true;
             tool.gameObject.SetActive(false);
+
+            goingToResource = false;
+            targetResource = null;
         }
         if (other.transform == treasure)
         {
             hasTreasure = true;
             treasure.gameObject.SetActive(false);
+
+            goingToTreasure = false;
+            agent.ResetPath();
+
+            currentState = ThiefState.Hiding;
         }
     }
 
@@ -73,7 +99,7 @@ public class Thief : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
 
-        agent.speed = 1.5f;
+        agent.speed = 6f;
 
         Wander();
     }
@@ -92,7 +118,7 @@ public class Thief : MonoBehaviour
                 UpdateHiding();
                 break;
             case ThiefState.Hidden:
-                
+                UpdateHidden();
                 break;
         }
     
@@ -174,7 +200,38 @@ public class Thief : MonoBehaviour
 
             isWaitingToRetry = true;
             retryTimer = 0f;
+
+            goingToDoor = false;
+            goingToResource = false;
+            goingToTreasure = false;
+            targetResource = null;
+
+            return;
         }
+
+        if (hasKey || hasTool)
+        {
+            GoToDoor();
+            return;
+        }
+
+        if(key != null && key.gameObject.activeSelf)
+        {
+            targetResource = key;
+        }
+        else if(tool != null && tool.gameObject.activeSelf)
+        {
+            targetResource = tool;
+        }
+        else 
+        {
+            currentState = ThiefState.Wander;
+            agent.ResetPath();
+            return;
+        }
+
+        GoToResources();
+
     }
 
     void UpdateHiding()
@@ -213,4 +270,110 @@ public class Thief : MonoBehaviour
         }
     }
 
+    void OpenDoor()
+    {
+        if (doorOpen) return;
+
+        if (!hasKey && !hasTool)
+        {
+            Debug.Log("No Key or tool");
+            return;
+        }
+
+        doorBlocker.enabled = false;
+        doorRenderer.enabled = false;
+        doorObstacle.enabled = false;
+
+        doorOpen = true;
+        Debug.Log("Door opened");
+    }
+
+    void GoToDoor()
+    {
+        if (doorOpen)
+        {
+            GoToTreasure();
+            return;
+        }
+
+        if (!goingToDoor)
+        {
+            agent.SetDestination(doorPoint.position);
+            goingToDoor = true;
+        }
+
+        if (!agent.pathPending &&
+            agent.remainingDistance <= agent.stoppingDistance)
+        {
+            goingToDoor = false;
+            OpenDoor();
+        }
+    }
+
+    void GoToTreasure()
+    {
+        if (!goingToTreasure)
+        {
+            agent.SetDestination(treasure.position);
+            goingToTreasure = true;
+            Debug.Log("Going to treasure");
+        }
+    }
+
+    void GoToResources()
+    {
+        if(goingToResource || targetResource == null)
+            return;
+
+        agent.SetDestination(targetResource.position);
+        goingToResource = true;
+    }
+
+    void UpdateHidden()
+    {
+        if (targetRefuge == null)
+            return;
+
+        float distanceToPolice = Vector3.Distance(
+            police.position,
+            targetRefuge.position
+        );
+
+        if (distanceToPolice < policeDistance)
+        {
+            Transform newRefuge = null;
+            float shortestDistance = Mathf.Infinity;
+
+            foreach (Transform refuge in refuges)
+            {
+                if (refuge == null || refuge == targetRefuge)
+                    continue;
+
+                float distanceFromPolice = Vector3.Distance(
+                    police.position,
+                    refuge.position
+                );
+
+                float distanceFromThief = Vector3.Distance(
+                    transform.position,
+                    refuge.position
+                );
+
+                if (distanceFromPolice > policeDistance &&
+                    distanceFromThief < shortestDistance)
+                {
+                    shortestDistance = distanceFromThief;
+                    newRefuge = refuge;
+                }
+            }
+
+            if (newRefuge != null)
+            {
+                targetRefuge = newRefuge;
+                currentState = ThiefState.Hiding;
+
+                agent.SetDestination(targetRefuge.position);
+            }
+        }
+    }
 }

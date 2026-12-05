@@ -568,7 +568,7 @@ Transform:
   m_GameObject: {fileID: 159629103}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -6.151679, y: 0.3945, z: 0.57751}
+  m_LocalPosition: {x: -6.151679, y: 0.02, z: 0.57751}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -589,7 +589,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -1532,13 +1532,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.03117518, y: -0.92483467, z: 0.36432564, w: 0.10476593}
-  m_LocalPosition: {x: 14.53, y: 27.71, z: 103.21}
+  m_LocalRotation: {x: 0.04368815, y: -0.87364703, z: 0.47412366, w: 0.10019549}
+  m_LocalPosition: {x: 12.31, y: 39.86, z: 92.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 42.876, y: -166.501, z: 1.46}
+  m_LocalEulerAnglesHint: {x: 56.844, y: -165.856, z: 1.957}
 --- !u!114 &330585547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3407,6 +3407,11 @@ MonoBehaviour:
   treasure: {fileID: 159629104}
   door: {fileID: 829934051}
   policeDistance: 10
+  doorBlocker: {fileID: 829934053}
+  doorRenderer: {fileID: 829934054}
+  doorPoint: {fileID: 1623401911}
+  doorOpen: 0
+  doorObstacle: {fileID: 829934052}
   retryWaitTime: 2
   hasKey: 0
   hasTool: 0
@@ -5586,12 +5591,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1615025469}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9b935073d05453d478d9a2aaed0b6f6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Policepatrol
-  target: {fileID: 1182785318}
+  target: {fileID: 813603258}
   detectionRadius: 10
   stopDistance: 1.5
   waypoints:
@@ -5610,7 +5615,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1615025469}
-  m_Enabled: 0
+  m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3.5
@@ -5642,7 +5647,7 @@ CapsuleCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 1
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
   m_Height: 2
@@ -5713,7 +5718,7 @@ Transform:
   m_GameObject: {fileID: 1615025469}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 18.4, y: 1.29, z: 85.1}
+  m_LocalPosition: {x: -6.81, y: 1.29, z: 78.63}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
